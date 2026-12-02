@@ -1,0 +1,115 @@
+.notification-row{
+    display: grid;
+    grid-template-columns: 20px 48px minmax(0, 1fr) max-content max-content;
+    grid-template-areas: "status icon message time action";
+    align-items: center;
+    justify-items: center;
+    padding: var(--space-3);
+    font-size: var(--font-size-3);
+    font-weight: var(--font-weight-2);
+    background-color: var(--button-color-dark-hover);
+    outline: 1px solid var(--outline-button-hover);
+    border: 0;
+    border-radius: var(--radius-3);
+    cursor: pointer;
+    gap: var(--space-5);
+    min-width: 0;
+    color: var(--text-primary);
+    min-height: 110px;
+    margin-bottom: var(--space-4);
+}
+.notification-decoration{
+    grid-area: status;
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: var(--indigo-600-active);
+    border-radius: var(--radius-full);
+}
+.notification-row__icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    max-width: 100%;
+    border-radius: var(--radius-2);
+    background-color: var(--surface-elevated);
+    color: var(--indigo-400-hover);
+}
+
+.notification-row__icon[data-variant="error"] { color: #ff8296; }
+.notification-row__icon[data-variant="warning"] { color: #ffc078; }
+.notification-row__icon[data-variant="success"] { color: #70d6ac; }
+
+.notification-row__svg {
+    width: 24px;
+    height: 24px;
+}
+
+.notification-row__text-content{
+    display: grid;
+    gap: var(--space-4);
+    grid-area: message;
+    justify-self: stretch;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+}
+.notification-row__time{
+    grid-area: time;
+    white-space: nowrap;
+}
+.notification-row__action{
+    grid-area: action;
+    display: flex;
+    align-items: center;
+    border-left: 0.8px solid var(--background-decoration);
+    padding-left: var(--space-4);
+}
+
+@container (max-width: 640px) {
+    .notification-row {
+        grid-template-columns: 20px 36px minmax(0, 1fr);
+        grid-template-areas:
+            "status icon message"
+            ". . time"
+            ". . action";
+        gap: var(--space-3);
+    }
+
+    .notification-row__time,
+    .notification-row__action {
+        justify-self: start;
+    }
+
+    .notification-row__action {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+
+.notification-row__action {
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: var(--space-2);
+}
+
+.notification-row__status {
+    color: var(--text-secondary);
+    font-size: var(--font-size-2);
+}
+
+.notification-row__read-button {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-2);
+    background-color: var(--surface-elevated);
+    cursor: pointer;
+    text-align: left;
+}
+
+.notification-row__read-button:disabled {
+    cursor: wait;
+}

@@ -1,0 +1,42 @@
+.pvz-card{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: clamp(var(--width-2), 100%, calc(var(--width-8) * 10)) !important;
+    padding: var(--space-5);
+    color: var(--text-primary);
+    background-color: var(--background-color-dark-card);
+    outline: 1px solid var(--surface-overlay);
+    border-radius: var(--radius-4);
+    gap: var(--space-5);
+}
+.pvz-card__text-container{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+.pvz-card__title{
+    font-size: var(--font-size-3);
+    font-weight: var(--font-weight-6);
+
+}
+.pvz-card__description{
+    color: var(--text-color-3);
+    font-size: var(--font-size-2);
+    font-weight: var(--font-weight-3);
+
+}
+.pvz-card__address{
+    color: var(--text-color-3);
+    font-size: var(--font-size-3);
+    font-weight: var(--font-weight-3);
+}
+.pvz-card__computed-information{
+    display: flex;
+    gap: var(--space-4);
+    font-size: var(--font-size-2);
+
+}
+.pvz-card__computed-information-container{
+    /* background-color: var(--text-color-3); */
+}

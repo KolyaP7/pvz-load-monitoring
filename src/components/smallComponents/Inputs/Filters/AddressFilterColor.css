@@ -1,0 +1,121 @@
+.pvz-filter-color{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) var(--space-5);
+    background: linear-gradient(
+    135deg,
+    rgba(45, 40, 70, 0.55) 0%,
+    rgba(30, 28, 50, 0.45) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(140, 120, 255, 0.12);
+    border-radius: 20px;
+    box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    font: var(--font-size-3) sans-serif;
+    color: var(--color-white);
+    cursor: pointer;
+    max-width: 400px;
+
+}
+.pvz-filter-color :nth-child(n){
+    width: auto;
+}
+
+.pvz-filter {
+    position: relative;
+    display: inline-block;
+}
+
+
+.pvz-filter summary {
+    cursor: pointer;
+    text-wrap: nowrap;
+    color: var(--text-secondary);
+}
+
+.pvz-filter__panel {
+    position: absolute;
+    top: 103%;
+    left: -78% !important;
+    z-index: 100;
+    width: 340px !important;
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: var(--space-4) 0 0;
+    padding: var(--space-5);
+    border: 4px solid rgba(30, 28, 50, 0.5);
+
+    border-radius: var(--radius-3);
+    /* background: linear-gradient(
+    135deg,
+    rgba(45, 40, 70, 1) 100%,
+    rgba(30, 28, 50, 1) 100%
+    ); */
+    color: var(--text-primary);
+    background-color: var(--surface-elevated);
+    outline: 1px solid var(--surface-overlay);
+    backdrop-filter: blur(100px);
+    box-shadow:
+    0 5px 15px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    font: var(--font-size-4) sans-serif;
+}
+.pvz-filter__panel p{
+    display: block;
+    color: white;
+    font-weight: var(--font-weight-4);
+    text-wrap: nowrap;
+    padding: var(--space-2);
+    
+
+}
+.pvz-filter__input{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: block;
+    height: 20px;
+    width: 20px;
+    aspect-ratio: 1/1;
+    background-color: white;
+    border-radius: var(--radius-2);
+    appearance: none;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin: 0 8px 0 0;
+    vertical-align: middle;
+    border: 2px solid #a1a1aa;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pvz-filter__input:checked{
+    content: '';
+    display: block;
+    height: 20px;
+    width: 20px;
+    aspect-ratio: 1/1;
+    background-color: white;
+    border-radius: var(--radius-2);
+    border-color: #615fff;
+    background-color: #615fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: center;
+    /* background-size: 16px 16px; */
+    background-repeat: no-repeat;
+}
+
+.pvz-filter__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    cursor: pointer;
+    color: white;
+}

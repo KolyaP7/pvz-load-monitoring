@@ -1,0 +1,19 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+
+>
+    <defs>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="avg-load-per-hour-pick">
+            <g fill="currentColor" stroke="none">
+                <rect x="4.5" y="13" width="3.5" height="8.5" rx="1.75"/>
+                <rect x="10.25" y="8.5" width="3.5" height="13" rx="1.75"/>
+                <rect x="16" y="2" width="3.5" height="19.5" rx="1.75"/>
+            </g>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="percentage-overload-intervals">
+            <path d="M10.3 4.8a2 2 0 0 1 3.4 0l7 12.2a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z" />
+            <path d="M12 9v4.5" />
+            <circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none" />
+        </symbol>
+    </defs>
+</svg>

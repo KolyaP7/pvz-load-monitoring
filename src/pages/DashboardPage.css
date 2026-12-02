@@ -1,0 +1,91 @@
+.home-page__pvz-load-field{
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+}
+.pvz-load-field__header{
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+
+}
+.pvz-load-field__header-title{
+    color: var(--text-primary);
+}
+.pvz-load-field__header-time-last-update{
+    color: var(--text-secondary);
+
+}
+.pvz-load-field__cards-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    width: 100%;
+}
+.home-page__pvz-load-schedule-header{
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--space-5);
+    place-content: center;
+    align-items: center;
+    margin-bottom: var(--space-5);
+}
+.home-page__pvz-load-schedule-header :nth-child(n){
+    width: 100%;
+}
+
+.home-page__pvz-load-schedule-header-title{
+    color: var(--text-primary);
+    grid-column: 1/4;
+}
+.home-page__pvz-load-schedule-header :nth-child(2){
+    grid-column: 5/7;
+    width: 100%;
+}
+.home-page__pvz-load-schedule-header :nth-child(3){
+    grid-column: 7/9;
+}
+.pvz-page__schedule-table-grid{
+    margin-bottom: var(--space-4);
+}
+
+.home-page__pvz-load-legend{
+    display: flex;
+    gap: var(--space-5);  
+    align-items: center;
+    margin-bottom: var(--space-7);
+}
+.home-page__pvz-load-legend :nth-child(1) > .home-page__pvz-load-legend-item-color{
+    background-color: var(--status-active-bg);
+    outline: 1px solid var(--status-active-border);
+}
+.home-page__pvz-load-legend :nth-child(2) > .home-page__pvz-load-legend-item-color{
+    background-color: var(--status-pending-bg);
+    outline: 1px solid var(--status-pending-border);
+
+}
+.home-page__pvz-load-legend :nth-child(3) > .home-page__pvz-load-legend-item-color{
+    background-color: var(--status-unable-bg);
+    outline: 1px solid var(--status-unable-border);
+
+}
+.home-page__pvz-load-legend-item{
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    
+}
+.home-page__pvz-load-legend-item-color{
+    display: block;
+    height: 25px;
+    width: 40px;
+    border-radius: var(--radius-2);
+
+}
+.home-page__pvz-load-legend-item-text{
+    color: var(--text-primary);
+}
+.home-page__pvz-load-rows{
+    width: 100%;
+}

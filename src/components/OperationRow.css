@@ -1,0 +1,115 @@
+.operation-row {
+  display: grid;
+  width: 100%;
+  padding: var(--space-2) var(--space-2);
+  grid-template-columns:
+    60px          /* id */
+    1.4fr         /* address */
+    1.2fr         /* operator */
+    100px         /* type */
+    1.2fr         /* products */
+    1.8fr         /* description */
+    140px         /* time */
+    100px;        /* open button */
+    place-items: center;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 16px;
+    width: 100%;
+    border-radius: 20px;
+
+    background: linear-gradient(
+    135deg,
+    rgba(45, 40, 70, 0.55) 0%,
+    rgba(30, 28, 50, 0.45) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(140, 120, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    font-size: var(--font-size-2);
+    
+    place-content: center;
+    align-items: center;
+    justify-items: center;
+}
+
+.operation-row:hover{
+    transform: translateY(-2%);
+    box-shadow: 0 1px 1px 0px var(--button-color-1),
+    0 0.1px 5px -0.5px var(--indigo-400-hover);
+
+}
+
+.operation-row :nth-child(n) :not(:last-child){
+    background-color: rgb(0 0 0 / 0) !important;
+
+}
+
+.operation-row__id {
+    grid-column: 1;
+}
+
+.operation-row__address {
+    grid-column: 2;
+
+}
+
+.operation-row__operator {
+  grid-column: 3;
+}
+
+.operation-row :nth-child(4) {
+  grid-column: 4;
+
+}
+
+.operation-row__products {
+  grid-column: 5;
+}
+
+.operation-row__description {
+  grid-column: 6;
+}
+
+.operation-row__time {
+  grid-column: 7;
+  text-align: right;
+}
+
+.operation-row__open-button {
+    grid-column: 8;
+    justify-self: center;
+    width: var(--width-7);
+    height: var(--height-7);           /* лучше не 100px, если это кнопка/ссылка */
+    border-radius: var(--radius-full);
+    background-color: var(--button-color-1) !important;
+    color: var(--color-white);
+    box-shadow: 0 1px 3px 0px var(--button-color-1),
+    0 1px 4px -1px var(--indigo-400-hover);
+    cursor: pointer;
+    
+
+}
+
+.operation-row__open-link{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--button-color-1) !important;
+    color: var(--color-white);
+    box-shadow: 0 1px 3px 0px var(--button-color-1),
+    0 1px 4px -1px var(--indigo-400-hover);
+    cursor: pointer;
+
+    
+}

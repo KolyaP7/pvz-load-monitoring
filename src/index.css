@@ -1,0 +1,35 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    background-color: var(--surface-base);
+    overflow-x: hidden;
+    font-family: 'Montserrat_Alternates', sans-serif;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+button{
+    margin: 0;
+    padding: 0;
+    color: var(--text-primary);
+
+}
+
+.page{
+    display: flex;
+    width: 100%;
+    position: relative;
+}
+.page__content{
+    padding: var(--space-6);
+    width: 100%;
+}
+.section{
+    margin-bottom: var(--space-6);
+}

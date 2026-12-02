@@ -1,0 +1,42 @@
+.table-schedule-field{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: clamp(var(--width-1), 100%, calc(var(--width-8) * 15)) !important;
+    padding: var(--space-4);
+    color: var(--text-primary) !important;
+    background-color: var(--background-color-dark-card);
+    outline: 1px solid var(--surface-overlay);
+    border-radius: var(--radius-4);
+    gap: var(--space-3);
+    /* aspect-ratio: 1/1; */
+    text-wrap: wrap;
+    transition: all 0.2s ease;
+
+}
+.table-schedule-field:hover{
+    scale: 1.05;
+    transition: all 0.2s ease;
+    outline: 0.8px solid var(--background-decoration);
+}
+.table-schedule-field__open-time{
+    background-color: var(--status-pending-bg);
+    text-align: center;
+    padding: var(--space-1);
+    border-radius: var(--radius-3);
+    border: 0.8px solid var(--status-pending-border);
+}
+.table-schedule-field__close-time{
+    background-color: var(--status-active-bg);
+    text-align: center;
+    padding: var(--space-1);
+    border-radius: var(--radius-3);
+    border: 0.8px solid var(--status-active-border);
+}
+.table-schedule-field__weekend{
+    text-align: center;
+    background-color: var(--status-unable-bg);
+    border: 0.8px solid var(--status-unable-border);
+    padding: var(--space-2);
+    border-radius: var(--radius-3);
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pvz-logo">
+        <defs>
+            <linearGradient id="pvz-bars" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8B6BFF"/>
+            <stop offset="55%" stop-color="#615FFF"/>
+            <stop offset="100%" stop-color="#7947EF"/>
+            </linearGradient>
+        </defs>
+        <g fill="url(#pvz-bars)">
+            <rect x="0.5"  y="18.5" width="8" height="10.5" rx="0.8"/>
+            <rect x="15"   y="10.5" width="8" height="18.5" rx="0.8"/>
+            <rect x="29.5" y="1"    width="8" height="28"   rx="0.8"/>
+        </g>
+    </symbol>
+</svg>

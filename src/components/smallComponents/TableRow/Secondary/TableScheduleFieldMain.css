@@ -1,0 +1,22 @@
+.table-schedule-field-main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: clamp(var(--width-2), 100%, calc(var(--width-8) * 13)) !important;
+    padding: var(--space-5);
+    color: var(--status-active-color) !important;
+    background-color: var(--status-active-bg);
+    outline: 1px solid var(--status-active-border);
+    border-radius: var(--radius-4);
+    /* gap: var(--space-5); */
+    font-size: var(--font-size-2) !important;
+    box-shadow: 0 0.3px 0.1px 0.2px var(--button-color-1),
+    0 0.3px 0.1px -0.5px var(--indigo-400-hover);
+}
+.table-schedule-field-main__weekday::first-letter{
+    text-transform: uppercase;
+}
+.table-schedule-field-main__day-month{
+    
+}

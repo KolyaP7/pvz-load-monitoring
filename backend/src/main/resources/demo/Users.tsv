@@ -1,0 +1,4 @@
+login	password_hash	role	name	last_name	email	region_id	pvz_ids
+demo.analyst	$2y$10$6.fMb2CvFzYC8llgZyEMneXzKLV73knoCaCRuVQrb/Jx0bcninXti	Операционный аналитик	Мария	Соколова	demo.analyst@example.invalid	1	123|124|125|126|127|128
+demo.supervisor.msk	$2y$10$v6pCqMaIP70xd/HsyteLFuByR56aL.XmX0Yyx6GlPGuF3Z6W6waoK	Супервайзер региона	Павел	Серов	demo.supervisor.msk@example.invalid	1	123|124|125
+demo.operator.msk	$2y$10$djy8lANaEA9KFG//JeuQUe4u.16sF97OdV8X.g5QaTreYQ/BJY0gG	Оператор ПВЗ	Анна	Орлова	demo.operator.msk@example.invalid	1	123

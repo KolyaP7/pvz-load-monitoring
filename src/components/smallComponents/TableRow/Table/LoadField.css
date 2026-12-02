@@ -1,0 +1,41 @@
+.load-field{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: clamp(var(--width-2), 100%, calc(var(--width-8) * 15)) !important;
+    padding: var(--space-6);
+    color: var(--text-primary);
+    background-color: var(--background-color-dark-card);
+    outline: 1px solid var(--surface-overlay);
+    border-radius: var(--radius-4);
+    gap: var(--space-3);
+    /* aspect-ratio: 1/1; */
+    transition: all 0.2s ease;
+    font-size: var(--font-size-5);
+}
+.load-field--small{
+    padding: var(--space-5) !important;
+    max-height: 50px;
+    font-size: var(--font-size-3);
+}
+.load-field:hover{
+    scale: 1.05;
+    transition: all 0.2s ease;
+    outline: 0.8px solid var(--background-decoration);
+}
+.load-field--blue{
+    background-color: var(--status-active-bg);
+    outline: 0.8px solid var(--status-active-border);
+    color: var(--status-active-color);
+}
+.load-field--purple{
+    background-color: var(--status-pending-bg);
+    outline: 0.8px solid var(--status-pending-border);
+    color: var(--status-pending-color);
+}
+.load-field--red{
+    background-color: var(--status-unable-bg);
+    outline: 0.8px solid var(--status-unable-border);
+    color: var(--status-unable-color);
+}

@@ -1,0 +1,126 @@
+:root {
+   /* COLOR SYSTEM: Core palette used across all components and layouts.*/
+
+   --color-white: #FFF;
+   --color-black: #000;
+
+   /* BACKGROUND & SURFACES */
+   --background-app: #030303;
+   --surface-base: #09090B;
+   --surface-elevated: #18181B;
+   --surface-overlay: #27272A;
+   --background-decoration: #71717B;
+   --button-color-dark-hover: #1B1B20;
+   --background-color-dark-card: #18181B;
+
+   /* PRIMARY ACCENT */
+   --indigo-400-hover: #818cf8;
+   --indigo-500-base: #6366f1;
+   --indigo-600-active: #4f46e5;
+   --indigo-500-subtle: rgb(97 95 255 / 0.1);
+   --border-color-1: #3E3DCC;
+   --button-color-1: #615FFF;
+   --button-color-hover: #3E3DCC;
+
+
+   /* TEXT & TYPOGRAPHY  */
+   --text-primary: #fafafa;
+   --text-secondary: #a1a1aa;
+   --text-tertiary: #71717a;
+   --text-muted: #52525b;
+   --text-color-1: #52525C;
+   --text-color-2: #D4D4D8;
+   --text-color-3: #9F9FA9;
+   --text-color-4: #E4E4E7;
+
+   /* BORDERS & LINES */
+   --border-subtle: rgb(39 39 42 / 0.6);
+   --border-default: #27272a;
+   --outline-button-hover: #37373C;
+   --border-hover: #3f3f46;
+   --white-10: rgb(255 255 255 / 0.1);
+
+   /* SVG COLORS */
+   --color-svg-1: rgba(255, 70, 209, 0.05);
+   /* STATUS COLORS */
+   --status-completed-bg: rgb(0 188 125 / 0.2);
+   --status-completed-border: rgb(0 188 125 / 0.3);
+   --status-completed-color: rgb(0 188 125);
+
+   --status-pending-bg: rgb(173 70 255 / 0.2);
+   --status-pending-border: rgb(173 70 255 / 0.3);
+   --status-pending-color: rgb(173 70 255);
+
+   --status-active-bg: rgb(43 127 255 / 0.2);
+   --status-active-border: rgb(43 127 255 / 0.3);
+   --status-active-color: rgb(43 127 255);
+
+   --status-unable-bg: rgba(255 43 43 / 0.2);
+   --status-unable-border: rgba(255 43 43 / 0.3);
+   --status-unable-color: rgba(255 43 43);
+
+
+
+   /* TYPOGRAPHY SYSTEM */
+   --font-size-1: 0.75rem; /* 12px */
+   --font-size-2: 0.88rem; /* 14px */
+   --font-size-3: 1rem; /* 16px */
+   --font-size-4: 1.13rem; /* 18px */
+   --font-size-5: 1.25rem; /* 20px */
+   --font-size-6: 1.38rem; /* 22px */
+   --font-size-7: 1.5rem; /* 24px */
+   --font-size-8: 1.75rem; /* 28px */
+   --font-size-9: 1.88rem; /* 30px */
+   --font-size-10: 2rem; /* 32px */
+   --font-size-11: 3rem; /* 48px */
+   --font-size-12: 4rem; /* 64px */
+
+   --font-weight-1: 200;
+   --font-weight-2: 400;
+   --font-weight-3: 500;
+   --font-weight-4: 600;
+   --font-weight-5: 800;
+   --font-weight-6: 900;
+   
+   /* SPACING SYSTEM */
+
+   --space-1: 0.25rem; /* 4px */
+   --space-2: 0.5rem; /* 8px */
+   --space-3: 0.75rem; /* 12px */
+   --space-4: 1rem; /* 16px */
+   --space-5: 1.5rem; /* 24px */
+   --space-6: 2rem; /* 32px */
+   --space-7: 3rem; /* 48px */
+   --space-8: 4rem; /* 64px */
+
+   /* WIDTH */
+   --width-1: 0.25rem; /* 4px */
+   --width-2: 0.5rem; /* 8px */
+   --width-3: 0.75rem; /* 12px */
+   --width-4: 1rem; /* 16px */
+   --width-5: 1.5rem; /* 24px */
+   --width-6: 2rem; /* 32px */
+   --width-7: 3rem; /* 48px */
+   --width-8: 4rem; /* 64px */
+
+   /* HEIGHT */
+   --height-1: 0.25rem; /* 4px */
+   --height-2: 0.5rem; /* 8px */
+   --height-3: 0.75rem; /* 12px */
+   --height-4: 1rem; /* 16px */
+   --height-5: 1.5rem; /* 24px */
+   --height-6: 2rem; /* 32px */
+   --height-7: 3rem; /* 48px */
+   --height-8: 4rem; /* 64px */
+
+   /* BORDER RADIUS SYSTEM */
+   --radius-1: 0.25rem; /* 4px */
+   --radius-2: 0.5rem; /* 8px */
+   --radius-3: 0.75rem; /* 12px */
+   --radius-4: 1rem; /* 16px */
+   --radius-5: 1.5rem; /* 24px */
+   --radius-6: 2rem; /* 32px */
+   --radius-7: 3rem; /* 48px */
+   --radius-8: 4rem; /* 64px */
+   --radius-full: 100000rem;
+}

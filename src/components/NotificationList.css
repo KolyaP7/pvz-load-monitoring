@@ -1,0 +1,9 @@
+.notifications-page__main-content {
+    container-type: inline-size;
+}
+
+.notifications-page__main-content-field-title{
+    margin-bottom: var(--space-4);
+    margin-top: var(--space-7);
+
+}

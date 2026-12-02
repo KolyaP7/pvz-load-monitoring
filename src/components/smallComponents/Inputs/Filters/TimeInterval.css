@@ -1,0 +1,37 @@
+.time-interval{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) var(--space-5);
+    gap: var(--space-3);
+    background: linear-gradient(
+    135deg,
+    rgba(45, 40, 70, 0.55) 0%,
+    rgba(30, 28, 50, 0.45) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(140, 120, 255, 0.12);
+    border-radius: 20px;
+    box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    font: var(--font-size-4) sans-serif;
+    color: var(--color-white);
+    cursor: pointer;
+    max-width: 400px;
+}
+.time-interval__select{
+    background-color: transparent;
+    cursor: pointer;
+    text-wrap: nowrap;
+    color: var(--text-primary);
+    width: 100%;
+    height: 100%;
+    border: 0;
+    font-size: var(--font-size-3);
+    font-weight: var(--font-weight-3);
+}
+.time-interval__select:focus-within{
+    outline: none;
+}
