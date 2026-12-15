@@ -1,5 +1,7 @@
 package com.example.demo.Auth;
 
+import com.example.demo.Csv.CsvFile;
+import com.example.demo.Csv.CsvImportService;
 import com.example.demo.Entities.Pvz;
 import com.example.demo.Entities.User;
 import com.example.demo.Repositories.NotificationsRepository;
@@ -13,6 +15,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TreeMap;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,13 +34,15 @@ import org.springframework.web.server.ResponseStatusException;
 public class AuthController {
     private static final String USER_ID = "userId";
     private final UserRepository users;
+    private final CsvImportService imports;
     private final NotificationsRepository notifications;
     private final OperationsRepository operations;
     private final ScheduleRepository schedules;
     private final BCryptPasswordEncoder passwords = new BCryptPasswordEncoder();
 
     public AuthController(UserRepository users, NotificationsRepository notifications,
-                        OperationsRepository operations, ScheduleRepository schedules) {
+                        OperationsRepository operations, ScheduleRepository schedules, CsvImportService imports) {
+        this.imports = imports;
         this.users = users;
         this.notifications = notifications;
         this.operations = operations;
@@ -66,6 +74,25 @@ public class AuthController {
         return dashboard(users.findById(requireUserId(request))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED)));
     }
+
+    @PostMapping("/api/import/{kind}")
+    @Transactional
+    public Object importCsv(@PathVariable String kind, @RequestParam("file") MultipartFile file,
+            @RequestHeader(value = "X-Import-Preview", required = false) String confirmation,
+            HttpServletRequest request) {
+        User user = users.findById(requireUserId(request))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        var preview = imports.process(user, kind, file, confirmation);
+        return confirmation == null ? preview : dashboard(user);
+    }
+
+    @ExceptionHandler(CsvFile.Invalid.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ImportError importError(CsvFile.Invalid exception) {
+        return new ImportError(exception.getMessage(), exception.details());
+    }
+
+    public record ImportError(String message, List<String> details) {}
 
     @PatchMapping("/api/notifications/{id}/read")
     @Transactional

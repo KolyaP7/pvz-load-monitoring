@@ -41,6 +41,12 @@ public class Schedule {
                 this.close_time = close_time;
         }
 
+        public void updateFromOneC(String openTime, String closeTime, boolean closed) {
+                this.open_time = openTime;
+                this.close_time = closeTime;
+                this.closed = closed;
+        }
+
         public Pvz getPvz() { return pvz; }
         public LocalDate getWorkDate() { return workDate; }
         public boolean isClosed() { return Boolean.TRUE.equals(closed); }

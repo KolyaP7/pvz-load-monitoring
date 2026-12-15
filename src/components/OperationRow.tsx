@@ -1,6 +1,6 @@
 import { operationLabels } from '../data/dashboard.ts';
 import './OperationRow.css';
-import { NavLink } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import ActiveStatus from './smallComponents/Badges_status/ActiveStatus.tsx'
 import PendingStatus from './smallComponents/Badges_status/PendingStatus.tsx'
 import CompletedStatus from './smallComponents/Badges_status/CompletedStatus.tsx'
@@ -16,7 +16,8 @@ interface OperationRowProps {
     link: string
 
 }
-export default function OperationRow({id, address, operator, type, products, description, time}: OperationRowProps){
+export default function OperationRow({id, address, operator, type, products, description, time, link}: OperationRowProps){
+    const { pathname } = useLocation();
     return (
         <div className="operation-row">
             <p className="operation-row__id">{id}</p>
@@ -32,9 +33,8 @@ export default function OperationRow({id, address, operator, type, products, des
             <p className="operation-row__description">{description}</p>
             <p className="operation-row__time">{time}</p>
             <div className="operation-row__open-button">
-                <NavLink
-                to={`/operations/${id}`}
-                className="operation-row__open-link">Open</NavLink>
+                <Link to={link} state={{ from: pathname }} title={`Открыть операцию №${id}`}
+                    className="operation-row__open-link">Open</Link>
             </div>
         </div>
     );

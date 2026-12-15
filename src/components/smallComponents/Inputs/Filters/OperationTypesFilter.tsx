@@ -1,5 +1,6 @@
 import './PvzFilterUnique.css'
 import { type SetStateAction } from 'react';
+import { operationLabels } from '../../../../data/dashboard.ts';
 
 interface PvzFilterColorProps{
     operationsArray: string[],
@@ -53,7 +54,7 @@ export default function PvzFilterUnique({operationsArray, selectedOperations, se
                             );
                             }}
                         />
-                        {id}
+                        {operationLabels[id] ?? id}
                         </label>
                     ))}
                 </fieldset>

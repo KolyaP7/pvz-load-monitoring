@@ -1,4 +1,4 @@
-import { type DashboardData, initialWeek, daysOfWeek, dateKey, pointCode, summarizeLoad, averageLoad, rate, scheduleForWeek, downloadCsv } from '../data/dashboard.ts';
+import { type DashboardData, initialWeek, daysOfWeek, dateKey, pointCode, summarizeLoad, averageLoad, rate, scheduleForWeek, scheduleColumns, downloadCsv } from '../data/dashboard.ts';
 import './PvzPage.css'
 
 import  { links } from '../constants/HeaderLinksLogin.tsx';
@@ -34,10 +34,12 @@ export default function PvzPage({ data }: { data: DashboardData }) {
     const selectedPoints = data.pvz.filter(point =>
         selectedIds.includes(pointCode(point)) && selectedAddresses.includes(point.address)
         && `${pointCode(point)} ${point.address}`.toLowerCase().includes(search.toLowerCase()));
-    const exportSchedule = () => downloadCsv('Schedule.csv', ['pvz_id', 'date', 'open_time', 'close_time', 'is_closed'],
-        selectedPoints.flatMap(point => data.schedule.filter(row =>
-            row.pvzId === point.id && weekDays.some(day => dateKey(day) === row.date))
-            .map(row => [pointCode(point), row.date, row.openTime, row.closeTime, Number(row.closed)])));
+    const exportSchedule = () => downloadCsv('Schedule.csv', scheduleColumns,
+        selectedPoints.flatMap(point => data.schedule.flatMap(row => {
+            const weekday = weekDays.findIndex(day => dateKey(day) === row.date);
+            if (row.pvzId !== point.id || weekday < 0) return [];
+            return [[pointCode(point), row.date, weekday, row.openTime, row.closeTime, Number(row.closed)]];
+        })));
     return (
         <div className="page pvz-page">
             <Header links={links}></Header>

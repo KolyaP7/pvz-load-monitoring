@@ -60,6 +60,18 @@ public class User {
                 this.email = email;
         }
 
+        public void updateFromOneC(Set<Pvz> pickupPoints, Regions region, String password, String role,
+                String name, String lastName, String email) {
+                this.pickupPoints.clear();
+                this.pickupPoints.addAll(pickupPoints);
+                this.region = region;
+                this.password = password;
+                this.role = role;
+                this.name = name;
+                this.last_name = lastName;
+                this.email = email;
+        }
+
         public Set<Pvz> getPickupPoints(){
                 return this.pickupPoints;
         }

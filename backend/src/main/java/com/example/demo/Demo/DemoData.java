@@ -63,9 +63,9 @@ public class DemoData implements ApplicationRunner {
             }
         } else {
             seedPickupPoints(pointByCode);
+            // Do not repopulate operations removed by a confirmed CSV replacement.
+            addLoadExpansion(pointByCode);
         }
-
-        addLoadExpansion(pointByCode);
 
         var fixturePoints = rows("PvzInformation");
         for (String[] account : missingAccounts) {

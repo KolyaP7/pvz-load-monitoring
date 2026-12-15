@@ -1,0 +1,93 @@
+.operation-pages-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin-block: var(--space-4);
+    scroll-margin-top: var(--space-4);
+    font-size: var(--font-size-2);
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+}
+
+.operation-pages-bar p,
+.operation-page-size,
+.operation-pages {
+    color: var(--text-secondary);
+}
+
+.operation-page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.operation-page-size select {
+    min-width: 72px;
+    height: 36px;
+    padding-inline: var(--space-3);
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    color-scheme: dark;
+    font: inherit;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-2);
+    cursor: pointer;
+}
+
+.operation-page-size select:focus-visible {
+    outline: 2px solid var(--indigo-400-hover);
+    outline-offset: 1px;
+}
+
+.operation-pages {
+    display: flex;
+    margin-left: auto;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.operation-pages span {
+    text-align: center;
+    min-width: var(--space-5);
+}
+
+.operation-pages button {
+    min-width: 36px;
+    height: 36px;
+    padding-inline: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-2);
+    background-color: transparent;
+    font: inherit;
+    color: var(--text-color-2);
+    cursor: pointer;
+}
+
+.operation-pages button:is(:first-child, :last-child) {
+    border-color: var(--border-hover);
+    padding-inline: var(--space-3);
+}
+
+.operation-pages button:enabled:hover {
+    background-color: var(--surface-overlay);
+}
+
+.operation-pages button[aria-current="page"],
+.operation-pages button[aria-current="page"]:hover {
+    background-color: var(--indigo-600-active);
+    color: var(--color-white);
+    cursor: default;
+}
+
+.operation-pages button:disabled {
+    color: var(--text-tertiary);
+    border-color: var(--border-default);
+    cursor: default;
+}
+
+.operation-pages button:focus-visible {
+    outline: 2px solid var(--indigo-400-hover);
+    outline-offset: 1px;
+}

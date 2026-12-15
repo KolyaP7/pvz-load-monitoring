@@ -1,0 +1,189 @@
+.operation-detail .page__content {
+    min-width: 0;
+    max-width: 1200px;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.operation-detail__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    padding-block: var(--space-2);
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: var(--font-size-2);
+    text-decoration: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.operation-detail__back::before {
+    content: '←';
+    font-size: var(--font-size-5);
+}
+
+.operation-detail__back:hover,
+.operation-detail__back:focus-visible {
+    color: var(--indigo-400-hover);
+}
+
+.operation-detail__header,
+.operation-detail__metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-2);
+}
+
+.operation-detail__type {
+    font-size: var(--font-size-2);
+    font-weight: var(--font-weight-4);
+    border-radius: var(--radius-full);
+    padding: var(--space-2) var(--space-4);
+    background: var(--indigo-500-subtle);
+    color: var(--indigo-400-hover);
+}
+
+.operation-detail__type[data-type="OUT"] {
+    background: var(--status-completed-bg);
+    color: #56dfb7;
+}
+
+.operation-detail__type[data-type="RETURN"] {
+    background: var(--status-pending-bg);
+    color: #d7a3ff;
+}
+
+.operation-detail__panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+}
+
+.operation-detail__panels section {
+    background: var(--button-color-dark-hover);
+    border: 1px solid var(--outline-button-hover);
+    border-radius: var(--radius-4);
+    padding: var(--space-5);
+}
+
+.operation-detail h2 {
+    font-size: var(--font-size-5);
+    font-weight: var(--font-weight-4);
+}
+
+.operation-detail dl {
+    margin: var(--space-2) 0 0;
+}
+
+.operation-detail dl > div {
+    padding-block: var(--space-4);
+    display: grid;
+    gap: var(--space-1);
+}
+
+.operation-detail dl > div + div {
+    border-top: 1px solid var(--border-default);
+}
+
+.operation-detail dd {
+    margin: 0;
+}
+
+.operation-detail time,
+.operation-detail dt,
+.operation-detail__interval,
+.operation-detail__metrics,
+.operation-detail__chart {
+    color: var(--text-secondary);
+    font-size: var(--font-size-2);
+}
+
+.operation-detail__interval {
+    margin-top: var(--space-2);
+}
+
+.operation-detail__metrics {
+    align-items: baseline;
+    margin-top: var(--space-5);
+    gap: var(--space-2) var(--space-4);
+}
+
+.operation-detail__metrics strong {
+    color: var(--text-primary);
+    font-size: var(--font-size-10);
+}
+
+.operation-detail__chart {
+    margin: var(--space-6) 0 0;
+}
+
+.operation-detail__bars {
+    height: 7rem;
+    margin-block: var(--space-4) var(--space-2);
+    display: flex;
+    border-bottom: 1px solid var(--border-hover);
+}
+
+.operation-detail__bars > div {
+    display: flex;
+    align-items: end;
+    flex: 1;
+    padding-inline: min(2px, 0.4%);
+}
+
+.operation-detail__bars span {
+    display: block;
+    width: 100%;
+    background: #484562;
+    border-radius: 3px 3px 0 0;
+}
+
+.operation-detail__bars [data-selected="true"] span {
+    background: var(--indigo-400-hover);
+}
+
+.operation-detail__ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-1);
+}
+
+@media (max-width: 700px) {
+    .operation-detail .page__content {
+        padding: var(--space-4);
+    }
+
+    .operation-detail h1 {
+        font-size: var(--font-size-7);
+    }
+
+    .operation-detail .navigation {
+        min-width: 52px;
+        width: 52px;
+    }
+
+    .operation-detail .navigation-container {
+        padding: var(--space-1);
+    }
+
+    .operation-detail .navigation-container__search,
+    .operation-detail .navigation__logo-container h3,
+    .operation-detail .navigation__user-information,
+    .operation-detail .navigation-container__navigation-text {
+        display: none;
+    }
+
+    .operation-detail .main-side-bar-link__title {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+    }
+}

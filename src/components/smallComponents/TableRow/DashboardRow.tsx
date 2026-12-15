@@ -1,9 +1,12 @@
 import './DashboardRow.css'
-import PrimaryButtonSmall from '../Buttons/Primary/PrimaryButtonSmall';
+import { Link } from 'react-router';
+import { pointJournalPath } from '../../../data/dashboard.ts';
+import '../Buttons/Primary/PrimaryButtonSmall.css';
 
 interface DashboardRowProps{
-    pvzId?: number,
-    date?: Date,
+    pvzId: string,
+    period: string,
+    search: string,
     amountOperations?: number,
     capacity?: number,
     operationIn?: number,
@@ -12,18 +15,11 @@ interface DashboardRowProps{
 
 }
 
-export default function DashboardRow({pvzId, date, amountOperations, capacity, operationIn, operationOut, operationReturn}: DashboardRowProps){
+export default function DashboardRow({pvzId, period, search, amountOperations, capacity, operationIn, operationOut, operationReturn}: DashboardRowProps){
     return (
         <div className='dashboard-row'>
             <p className="dashboard-row__pvz-id-time">
-                ПВЗ {pvzId} • {date?.toLocaleDateString('ru-RU', {
-                weekday: "long",
-                timeZone: "UTC",
-                })}, {date?.toLocaleDateString('ru-RU', {
-                day: "numeric",
-                month: "long",
-                timeZone: "UTC",
-                })}
+                ПВЗ {pvzId} • {period}
             </p>
 
             <p><span className="dashboard-row__bold-text">{amountOperations}<br></br></span> операций</p>
@@ -33,8 +29,11 @@ export default function DashboardRow({pvzId, date, amountOperations, capacity, o
                 <p>Выдача <br></br><span className="dashboard-row__bold-text">{operationOut}</span></p>
                 <p>Возврат <br></br><span className="dashboard-row__bold-text">{operationReturn}</span></p>
             </div>
-            <PrimaryButtonSmall
-            title="Показать операции"></PrimaryButtonSmall>
+            <Link className="primary-button-small dashboard-row__journal"
+                to={{ pathname: pointJournalPath(pvzId), search }}
+                aria-label={`Показать операции ПВЗ ${pvzId}`}>
+                Показать операции
+            </Link>
         </div>
     );
 }

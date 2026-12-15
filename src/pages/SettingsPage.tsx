@@ -1,4 +1,4 @@
-import { type DashboardData, initialWeek, daysOfWeek, pointCode, summarizeLoad, averageLoad, rate, scheduleForWeek, downloadCsv } from '../data/dashboard.ts';
+import { type DashboardData, initialWeek, daysOfWeek, pointCode, summarizeLoad, averageLoad, rate, scheduleForWeek, scheduleColumns, downloadCsv } from '../data/dashboard.ts';
 import Header from '../components/Navigation.tsx';
 import  { links } from '../constants/HeaderLinksLogin.tsx';
 import GhostButtonMedium from '../components/smallComponents/Buttons/Ghost/GhostButtonMedium.tsx'
@@ -13,14 +13,19 @@ import PvzFilterColor from '../components/smallComponents/Inputs/Filters/PvzFilt
 import DateInput from '../components/smallComponents/Inputs/DateInput/DateInput.tsx';
 import AddressFilterColor from '../components/smallComponents/Inputs/Filters/AddressFilterColor.tsx';
 
+import CsvReplacement from '../components/CsvReplacement.tsx';
 import OperationRows from '../components/OperationRows.tsx';
 
 import TableRow from '../components/smallComponents/TableRow/Table/TableRow.tsx';
 
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import './SettingsPage.css';
 
-export default function SettingsPage({ data }: { data: DashboardData }) {
+type SettingsProps = { data: DashboardData; onImported: (updated: DashboardData) => void };
+
+export default function SettingsPage({ data, onImported }: SettingsProps) {
+    const [importVersion, setImportVersion] = useState(0);
     const [activeTab, setActiveTab] = useState(0);
     const [firstDay, setFirstDay] = useState(() => initialWeek(data));
     const weekDays = daysOfWeek(firstDay);
@@ -33,13 +38,32 @@ export default function SettingsPage({ data }: { data: DashboardData }) {
     const handleClick_2 = () => setActiveTab(1);
     const selectedPoints = data.pvz.filter(point =>
         selectedIds.includes(pointCode(point)) && selectedAddresses.includes(point.address));
-    const [activeInnerTab, setActiveInnerTab] = useState(0);
+    const [params, setParams] = useSearchParams();
+    const activeInnerTab = params.get('preview') === 'operations' ? 2 : params.get('preview') === 'pvz' ? 1 : 0;
+    function setActiveInnerTab(tab: number) {
+        const next = new URLSearchParams(params);
+        next.delete('page');
+        if (tab === 0) next.delete('preview');
+        else next.set('preview', tab === 2 ? 'operations' : 'pvz');
+        setParams(next, { replace: true });
+    }
     const handleClick_1_inner_tab = () => setActiveInnerTab(0);
     const handleClick_2_inner_tab = () => setActiveInnerTab(1);
     const handleClick_3_inner_tab = () => setActiveInnerTab(2);
     const operationRows = [...data.operations].sort((a, b) => (b.timestamp ?? '').localeCompare(a.timestamp ?? ''));
+    const kind = (['schedule', 'pvz', 'operations'] as const)[activeInnerTab];
+    const [fileNames, setFileNames] = useState<Partial<Record<typeof kind, string>>>({});
+    function handleImport(updated: DashboardData, filename: string) {
+        setFileNames(previous => ({ ...previous, [kind]: filename }));
+        onImported(updated);
+        setFirstDay(initialWeek(updated));
+        setSelectedIds(updated.pvz.map(pointCode));
+        setSelectedAddresses([...new Set(updated.pvz.map(point => point.address))]);
+        setImportVersion(version => version + 1);
+        setActiveInnerTab(activeInnerTab);
+    }
     const names = ['Schedule.csv', 'PvzInformation.csv', 'Operations.csv'];
-    const headers = [['pvz_id', 'date', 'open_time', 'close_time', 'is_closed'],
+    const headers = [scheduleColumns,
         ['pvz_id', 'region_id', 'region_name', 'address', 'capacity_per_hour'],
         ['operation_id', 'pvz_id', 'timestamp', 'type']];
     const downloadTemplate = () => downloadCsv(names[activeInnerTab], headers[activeInnerTab], []);
@@ -73,45 +97,15 @@ export default function SettingsPage({ data }: { data: DashboardData }) {
                             </span>
                         </div>
                         <button className="settings-page__download-button" onClick={downloadTemplate}>Скачать шаблон CSV</button>
-                        <div className="settings-page__download-file-field">
-                            <div className="settings-page__download-file">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-                                    <title>Файл CSV</title>
-                                    <defs>
-                                        <linearGradient id="csv-label" x2="0" y2="1">
-                                        <stop stopColor="#8B78FF"/>
-                                        <stop offset="1" stopColor="#615FFF"/>
-                                        </linearGradient>
-                                    </defs>
-
-                                    <g fill="#242630" stroke="#B9BBCB" strokeWidth="2.6" strokeLinejoin="round">
-                                        <path d="M18 6h18l15 15v32a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z"/>
-                                        <path d="M36 6v12a3 3 0 0 0 3 3h12Z"/>
-                                    </g>
-
-                                    <rect x="10" y="30" width="44" height="26" rx="5" fill="url(#csv-label)"/>
-                                    <text x="32" y="48.5" textAnchor="middle" fill="#FFF"
-                                            fontFamily="Arial, sans-serif" fontSize="16" fontWeight="700">CSV</text>
-                                </svg>
-                                <div className="settings-page__download-file-information">
-                                    {activeInnerTab == 0 ? <h3>Schedule.csv</h3> : ''}
-                                    {activeInnerTab == 1 ? <h3>PvzInformation.csv</h3> : ''}
-                                    {activeInnerTab == 2 ? <h3>Operations.csv</h3> : ''}
-                                    {activeInnerTab == 0 ? <p>{data.schedule.length} записей в базе</p> : ''}
-                                    {activeInnerTab == 1 ? <p>{data.pvz.length} записей в базе</p> : ''}
-                                    {activeInnerTab == 2 ? <p>{data.operations.length} записей в базе</p> : ''}
-
-                                </div>
-                            </div>
-                            <GhostButtonMedium title="Заменить файл" isActive={false} disabled />
-                        </div>
+                        <CsvReplacement key={kind} kind={kind} name={fileNames[kind] ?? names[activeInnerTab]}
+                            count={data[kind].length} onImported={handleImport} />
                     </div>
                     {activeInnerTab == 0 ?
                     (<div className="settings-page__preview-data">
                         <h3 className="preview-data__title">Предпросмотр</h3>
                         <div className="pvz-page__schedule-table-grid">
                             <div className="pvz-page__filter-grid">
-                                <DateInput
+                                <DateInput key={importVersion}
                                 initialDate={firstDay} setFirstDay={setFirstDay}
                                 ></DateInput>
 
@@ -177,20 +171,7 @@ export default function SettingsPage({ data }: { data: DashboardData }) {
                     {activeInnerTab == 2 ?
                     (<div className="settings-page__preview-data">
                         <h3 className="preview-data__title">Предпросмотр</h3>
-                        <div className="operations__table">
-                            <div className="operations__table-header">
-                                <h3 className="operations__table-header-title">ID</h3>
-                                <h3 className="operations__table-header-title">Адрес</h3>
-                                <h3 className="operations__table-header-title">Оператор</h3>
-                                <h3 className="operations__table-header-title">Тип</h3>
-                                <h3 className="operations__table-header-title">Продукты</h3>
-                                <h3 className="operations__table-header-title">Описание</h3>
-                                <h3 className="operations__table-header-title">Дата</h3>
-                            </div>
-                            <div className="operations__table-body">
-                                <OperationRows data={data} rows={operationRows} />
-                            </div>
-                        </div>
+                        <OperationRows data={data} rows={operationRows} />
                     </div>) : ''}
                     </>) : ""
                 }

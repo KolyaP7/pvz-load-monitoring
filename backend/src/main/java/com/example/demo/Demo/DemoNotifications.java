@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.springframework.stereotype.Component;
 
 @Component
-class DemoNotifications {
+public class DemoNotifications {
     private static final String ORIGINAL_TIME = "2026-11-26T19:00:00+03:00";
     private static final String ORIGINAL_TITLE = "Перегрузка ПВЗ 123";
     private static final OffsetDateTime START = OffsetDateTime.parse("2026-11-17T09:00:00+03:00");
@@ -24,7 +24,7 @@ class DemoNotifications {
         this.notifications = notifications;
     }
 
-    void seed(User user) {
+    public void seed(User user) {
         var points = user.getPickupPoints().stream().sorted(Comparator.comparing(Pvz::getCode)).toList();
         if (points.isEmpty()) return;
 

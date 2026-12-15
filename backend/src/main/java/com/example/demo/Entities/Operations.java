@@ -23,6 +23,7 @@ public class Operations{
         @Column(nullable=false)
         private String type;
 
+        @Column(unique = true)
         private Long sourceId;
 
         public Operations(Pvz pvz, String timestamp, String type){
@@ -31,6 +32,12 @@ public class Operations{
 
         public Operations(Pvz pvz, String timestamp, String type, Long sourceId){
                 this.sourceId = sourceId;
+                this.pvz = pvz;
+                this.timestamp = timestamp;
+                this.type = type;
+        }
+
+        public void updateFromOneC(Pvz pvz, String timestamp, String type) {
                 this.pvz = pvz;
                 this.timestamp = timestamp;
                 this.type = type;

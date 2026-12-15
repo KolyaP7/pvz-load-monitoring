@@ -42,6 +42,11 @@
 .dashboard-row :nth-child(5){
     grid-column: 7/8;
 }
+.dashboard-row > .dashboard-row__journal {
+    text-align: center;
+    text-decoration: none;
+    border: 0;
+}
 .dashboard-row__operations-per-type{
     display: flex;
     align-items: center;

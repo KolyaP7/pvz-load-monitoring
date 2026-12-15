@@ -33,7 +33,7 @@ export default function Navigation({links, user_name = "user", user_lastname = "
             </div>
             <div className="navigation-container navigation-container__navigation">
                 <div className="navigation-container__navigation-group navigation-container__navigation-main">
-                    <p className="navigation-container__navigation-text">MAIN</p>
+                    <p className="navigation-container__navigation-text">ОСНОВНОЕ</p>
 
                     <MainSideBarLink
                     title="Дашборд"
@@ -54,7 +54,7 @@ export default function Navigation({links, user_name = "user", user_lastname = "
                     
                 </div>
                 <div className="navigation-container__navigation-group navigation-container__navigation-secondary">
-                    <p className="navigation-container__navigation-text">PREFERENCES</p>
+                    <p className="navigation-container__navigation-text">ПРЕДПОЧТЕНИЯ</p>
                     <MainSideBarLink
                     title="Настройки"
                     iconLink='/svg/navigation.svg#settings'

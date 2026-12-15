@@ -23,7 +23,18 @@ public class Pvz {
         @Column(nullable=false)
         private String capacity_per_hour;
 
+        @Column(unique = true)
         private String code;
+
+        private String importRevision;
+
+        public String getImportRevision() { return importRevision; }
+        public void setImportRevision(String revision) { importRevision = revision; }
+
+        public void updateDetails(String address, String capacityPerHour) {
+                this.address = address;
+                this.capacity_per_hour = capacityPerHour;
+        }
 
         public Pvz(Regions region, String address, String capacity_per_hour){
                 this(region, address, capacity_per_hour, null);
@@ -35,6 +46,11 @@ public class Pvz {
                 this.address = address;
                 this.capacity_per_hour = capacity_per_hour;
         }
+        public void updateFromOneC(Regions region, String address, String capacityPerHour) {
+                this.region = region;
+                updateDetails(address, capacityPerHour);
+        }
+
         public Long getId(){
                 return this.Pvz_id;
         }

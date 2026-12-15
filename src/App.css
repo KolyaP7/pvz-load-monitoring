@@ -1,0 +1,41 @@
+#root {
+    --footer-height: 3rem;
+    --page-height: calc(100dvh - 2 * var(--space-2) - var(--footer-height));
+    min-height: calc(100dvh - 2 * var(--space-2));
+    display: flex;
+    flex-direction: column;
+}
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-inline: clamp(var(--space-3), 3vw, var(--space-6));
+    min-height: var(--footer-height);
+    border-top: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-size: var(--font-size-1);
+}
+
+.app-footer span,
+.app-footer button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.app-footer button {
+    background: transparent;
+    border: 0;
+    padding-block: var(--space-3);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.app-footer button:hover,
+.app-footer button:focus-visible {
+    color: var(--indigo-400-hover);
+}

@@ -21,6 +21,10 @@
     cursor: pointer;
     max-width: 400px;
 }
+.pvz-filter-unique:has(> .pvz-filter[open]) {
+    position: relative;
+    z-index: 1;
+}
 .pvz-filter-unique__select{
     background-color: transparent;
     cursor: pointer;

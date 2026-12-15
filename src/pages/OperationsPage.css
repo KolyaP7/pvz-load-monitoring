@@ -94,8 +94,70 @@
     background-color: var(--color-bg-dark-accent);
 }
 
-.operations__content{
-    height: 100vh;
+.operations__content,
+.settings-page__preview-data:has(> .operations__table) {
+    padding-bottom: var(--space-7);
+}
+.operations__table + .operation-pages-bar {
+    margin-bottom: 0;
+}
+.operations-page__back {
+    display: inline-block;
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-bottom: var(--space-5);
+    font-size: var(--font-size-2);
+}
+.operations-page__back:hover,
+.operations-page__back:focus-visible {
+    color: var(--indigo-400-hover);
+}
+.operations-page__address {
+    margin-top: calc(-1 * var(--space-5));
+    margin-bottom: var(--space-5);
+    color: var(--text-secondary);
+}
+.operations-page__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border-default);
+}
+.operations-page__points a {
+    padding: var(--space-3) var(--space-5);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: var(--font-weight-4);
+    border-bottom: 2px solid transparent;
+    border-radius: var(--radius-2) var(--radius-2) 0 0;
+}
+.operations-page__points a:hover {
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+}
+.operations-page__points a[aria-current="page"] {
+    color: var(--text-primary);
+    border-color: var(--indigo-400-hover);
+    background: var(--indigo-500-subtle);
+}
+.operations-page__point-filters {
+    display: grid;
+    grid-template-columns: minmax(265px, 340px) minmax(290px, 340px) minmax(220px, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+.operations-page__point-filters > .date-input-container {
+    width: 100%;
+}
+.operations-page__point-filters .search-input-field {
+    max-width: 400px;
+    justify-self: end;
+    border: 1px solid var(--border-default);
+}
+.operations-page__point-filters .pvz-filter__panel {
+    left: auto !important;
+    right: calc(-1 * var(--space-5));
 }
 .operations-page__action-group{
     display: grid;

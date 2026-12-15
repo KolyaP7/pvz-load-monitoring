@@ -30,3 +30,10 @@ dist-ssr
 
 /backend/pvz-demo.mv.db
 /backend/pvz-demo.trace.db
+
+# Local H2 data
+/data/
+/backend/data/
+*.mv.db
+*.trace.db
+*.lock.db

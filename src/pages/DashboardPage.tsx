@@ -1,7 +1,7 @@
-import { type DashboardData, initialWeek, daysOfWeek, dateKey, pointCode, summarizeLoad, averageLoad, loadPercent, inDateRange, overloadedPickupPointCount } from '../data/dashboard.ts';
+import { type DashboardData, selectedWeek, daysOfWeek, dateKey, pointCode, summarizeLoad, averageLoad, loadPercent, inDateRange, overloadedPickupPointCount } from '../data/dashboard.ts';
 import Navigation from '../components/Navigation.tsx';
 import  { links } from '../constants/HeaderLinksLogin.tsx';
-import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import './DashboardPage.css';
 import DashboardCard from '../components/smallComponents/Cards/DashboardCard.tsx';
 import DateInput from '../components/smallComponents/Inputs/DateInput/DateInput.tsx';
@@ -12,11 +12,17 @@ import TableScheduleFieldMain from '../components/smallComponents/TableRow/Secon
 import DashboardRow from '../components/smallComponents/TableRow/DashboardRow.tsx';
 
 export default function DashboardPage({ data }: { data: DashboardData }) {
-    const [firstDay, setFirstDay] = useState(() => initialWeek(data));
+    const [params, setParams] = useSearchParams();
+    const firstDay = selectedWeek(data, params.get('week'));
     const weekDays = daysOfWeek(firstDay);
     const lastDay = weekDays[6];
     const pvzArray = data.pvz.map(pointCode);
-    const [selectedIds, setSelectedIds] = useState(pvzArray);
+    const selectedIds = params.has('show') ? params.getAll('show').filter(Boolean) : pvzArray;
+    const period = new Intl.DateTimeFormat('ru-RU', {
+        day: 'numeric', month: 'short', timeZone: 'UTC',
+    }).formatRange(firstDay, lastDay);
+    const journalParams = new URLSearchParams({ week: dateKey(firstDay) });
+    params.getAll('show').forEach(id => journalParams.append('show', id));
     const { days } = summarizeLoad(data);
     const points = data.pvz.filter(point => selectedIds.includes(pointCode(point)));
     const ids = new Set(points.map(point => point.id));
@@ -55,13 +61,24 @@ export default function DashboardPage({ data }: { data: DashboardData }) {
                     <div className="home-page__pvz-load-schedule-header">
                         <h1 className="home-page__pvz-load-schedule-header-title">Календарь загрузки</h1>
                         <DateInput
-                        initialDate={firstDay} setFirstDay={setFirstDay}
+                        initialDate={firstDay} setFirstDay={date => {
+                            const next = new URLSearchParams(params);
+                            next.set('week', dateKey(date));
+                            setParams(next, { replace: true });
+                        }}
 
                         ></DateInput>
                         <PvzFilterColor
                         pvzArray={pvzArray}
                         selectedIds={selectedIds}
-                        setSelectedIds={setSelectedIds}
+                        setSelectedIds={update => {
+                            const ids = typeof update === 'function' ? update(selectedIds) : update;
+                            const next = new URLSearchParams(params);
+                            next.delete('show');
+                            if (!ids.length) next.set('show', '');
+                            else if (ids.length !== pvzArray.length) ids.forEach(id => next.append('show', id));
+                            setParams(next, { replace: true });
+                        }}
                         ></PvzFilterColor>
                     </div>
                     <div className="pvz-page__schedule-table-grid">
@@ -107,10 +124,10 @@ export default function DashboardPage({ data }: { data: DashboardData }) {
                 </section>
                 <section className="section home-page__pvz-load-rows">
                     {points.map(point => {
-                        const day = days.find(row => row.pvzId === point.id && row.date === dateKey(firstDay));
-                        const rows = operations.filter(row => row.pvzId === point.id && row.timestamp?.slice(0, 10) === dateKey(firstDay));
-                        return <DashboardRow key={point.id} pvzId={Number(point.code) || point.id} date={firstDay}
-                            amountOperations={rows.length} capacity={day?.capacity ?? 0}
+                        const capacity = weekTotals.reduce((sum, day) => day.pvzId === point.id ? sum + day.capacity : sum, 0);
+                        const rows = operations.filter(row => row.pvzId === point.id);
+                        return <DashboardRow key={point.id} pvzId={pointCode(point)} period={period} search={journalParams.toString()}
+                            amountOperations={rows.length} capacity={capacity}
                             operationIn={rows.filter(row => row.type === 'IN').length}
                             operationOut={rows.filter(row => row.type === 'OUT').length}
                             operationReturn={rows.filter(row => row.type === 'RETURN').length} />;

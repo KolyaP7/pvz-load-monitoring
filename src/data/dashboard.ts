@@ -15,7 +15,11 @@ export type Notice = {
   createdAt: string | null; readAt: string | null; details: string | null;
 };
 
+export const scheduleColumns = ['pvz_id', 'date', 'weekday', 'open_time', 'close_time', 'is_closed'];
 export const pointCode = (point: PickupPoint) => point.code ?? String(point.id);
+export const pointJournalPath = (code: string) => `/operations/pvz/${encodeURIComponent(code)}`;
+// Source IDs and local database IDs can overlap.
+export const operationKey = (row: Operation) => row.sourceId == null ? `local-${row.id}` : String(row.sourceId);
 export const operationLabels: Record<string, string> = { IN: 'Приём', OUT: 'Выдача', RETURN: 'Возврат' };
 
 export function formatDate(date: string | null) {
@@ -76,6 +80,11 @@ export function initialWeek(data: DashboardData) {
   const start = first ? new Date(first + 'T00:00:00Z') : new Date();
   start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
   return start;
+}
+
+export function selectedWeek(data: DashboardData, week: string | null) {
+  const start = week && new Date(`${week}T00:00:00Z`);
+  return start && start.getUTCDay() === 1 && dateKey(start) === week ? start : initialWeek(data);
 }
 
 export function daysOfWeek(start: Date) {
